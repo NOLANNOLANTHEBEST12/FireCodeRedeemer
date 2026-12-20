@@ -3600,15 +3600,23 @@ local function isRelatedLabel(origin, key, armedAt)
     if key == origin then
         return true
     end
+
     if typeof(origin) ~= "Instance" or typeof(key) ~= "Instance" then
         return false
     end
+
     local born = labelBirth[key]
     if not born or born < armedAt - 0.05 then
         return false
     end
+
     local holder = holderOf[origin]
-    return holder ~= nil and holder.Parent ~= nil and key:IsDescendantOf(holder)
+    if holder ~= nil and holder.Parent ~= nil and key:IsDescendantOf(holder) then
+        return true
+    end
+
+    -- Nouveau banner cloné par message
+    return isOwnerTrigger(key, "")
 end
 
 -- A trigger counts only in the owner's announcement: his name before it in the same text, or
